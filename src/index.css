@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   Tema — "Árbol ROFÉ". Grafito/azul-noche, protagonista el árbol.
+   Paleta por estado consistente en árbol, leyenda, drawer, timeline.
+   ============================================================ */
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Fraunces', 'Georgia', serif;
+  --font-mono: 'Cascadia Mono', 'JetBrains Mono', Consolas, ui-monospace, monospace;
+
+  /* fondo */
+  --color-noche-900: #070b14;
+  --color-noche-800: #0b111e;
+  --color-noche-700: #111a2b;
+  --color-noche-600: #17233a;
+
+  /* superficies */
+  --color-panel: #0f1826;
+  --color-panel-2: #14203247;
+  --color-linea: #23324d;
+
+  /* tinta */
+  --color-tinta: #e8eef7;
+  --color-tinta-dim: #9fb0c9;
+  --color-tinta-faint: #6b7d99;
+
+  /* estado */
+  --color-hecho: #34d399;      /* verde esmeralda — completado */
+  --color-hecho-deep: #0f7a56;
+  --color-curso: #d3e15a;      /* lima — en progreso */
+  --color-curso-warm: #f2b43d;
+  --color-pend: #7286a8;       /* gris azulado — pendiente */
+  --color-fruto: #ffab3d;      /* ámbar — link vivo */
+
+  /* madera */
+  --color-corteza: #6b4a34;
+  --color-corteza-luz: #8a6244;
+  --color-corteza-dark: #35231a;
+
+  /* follaje (masa de copa) */
+  --color-follaje-dark: #14603f;
+  --color-follaje: #1f8a5b;
+  --color-follaje-luz: #46c07d;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 700px at 50% -10%, #14213a 0%, transparent 55%),
+    radial-gradient(900px 600px at 85% 110%, #0d1c2e 0%, transparent 55%),
+    var(--color-noche-900);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden; /* la app maneja su propio layout 16:9 */
+}
+
+/* números tabulares para KPIs/contadores */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* scrollbar sutil en paneles con scroll */
+.scroll-thin::-webkit-scrollbar { width: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: var(--color-linea); border-radius: 8px; }
+.scroll-thin::-webkit-scrollbar-track { background: transparent; }
+
+/* foco accesible */
+:focus-visible { outline: 2px solid var(--color-hecho); outline-offset: 2px; border-radius: 6px; }
+
+/* glow util para elementos clickeables del árbol */
+.glow-hecho { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--color-hecho) 55%, transparent)); }
+.glow-curso { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--color-curso) 55%, transparent)); }
+.glow-fruto { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--color-fruto) 70%, transparent)); }
+
+/* entrada suave de la pista de uso */
+@keyframes hint-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
